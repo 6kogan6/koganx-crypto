@@ -1,0 +1,13 @@
+.env
+.DS_Store
+
+pgdata/
+postgres_data/
+
+bin/
+*.out
+*.test
+coverage.out
+
+.idea/
+.vscode/
