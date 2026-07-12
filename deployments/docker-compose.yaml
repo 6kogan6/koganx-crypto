@@ -1,0 +1,39 @@
+services:
+  auth-postgres:
+    image: postgres:16
+    container_name: auth_postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: authdb
+      PGDATA: /var/lib/postgresql/data/pgdata
+    networks:
+      - koganx-network
+    ports:
+      - "5432:5432"
+    volumes:
+      - auth_postgres_data:/var/lib/postgresql/data
+
+  wallet-postgres:
+    image: postgres:16
+    container_name: wallet_postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: walletdb
+      PGDATA: /var/lib/postgresql/data/pgdata
+    networks:
+      - koganx-network
+    ports:
+      - "5433:5432"
+    volumes:
+      - wallet_postgres_data:/var/lib/postgresql/data
+
+networks:
+  koganx-network:
+
+volumes:
+  auth_postgres_data:
+  wallet_postgres_data:
